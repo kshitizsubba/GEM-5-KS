@@ -704,12 +704,58 @@ decode QUADRANT default Unknown::unknown() {
                     0x0b: VlmOp::vlm_v({{
                         Vd_ub[i] = Mem_vc.as<uint8_t>()[i];
                     }}, inst_flags=SimdUnitStrideMaskLoadOp);
-                    0x10: VleOp::vle8ff_v({{
-                        if ((machInst.vm || elem_mask(v0, ei)) &&
-                            i < this->microVl && i < this->faultIdx) {
-                            Vd_ub[i] = Mem_vc.as<uint8_t>()[i];
+                    0x10: decode NF {
+                        0x00: VleOp::vle8ff_v({{
+                            if ((machInst.vm || elem_mask(v0, ei)) &&
+                                i < this->microVl && i < this->faultIdx) {
+                                Vd_ub[i] = Mem_vc.as<uint8_t>()[i];
+                            }
+                        }}, inst_flags=SimdUnitStrideFaultOnlyFirstLoadOp);
+                        format VlSegOp {
+                            0x01: vlseg2e8ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 2)) &&
+                                    i < this->microVl) {
+                                    Vd_ub[i] = Mem_vc.as<uint8_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x02: vlseg3e8ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 3)) &&
+                                    i < this->microVl) {
+                                    Vd_ub[i] = Mem_vc.as<uint8_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x03: vlseg4e8ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 4)) &&
+                                    i < this->microVl) {
+                                    Vd_ub[i] = Mem_vc.as<uint8_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x04: vlseg5e8ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 5)) &&
+                                    i < this->microVl) {
+                                    Vd_ub[i] = Mem_vc.as<uint8_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x05: vlseg6e8ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 6)) &&
+                                    i < this->microVl) {
+                                    Vd_ub[i] = Mem_vc.as<uint8_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x06: vlseg7e8ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 7)) &&
+                                    i < this->microVl) {
+                                    Vd_ub[i] = Mem_vc.as<uint8_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x07: vlseg8e8ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 8)) &&
+                                    i < this->microVl) {
+                                    Vd_ub[i] = Mem_vc.as<uint8_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
                         }
-                    }}, inst_flags=SimdUnitStrideFaultOnlyFirstLoadOp);
+                    }
                 }
                 0x1: VlIndexOp::vluxei8_v({{
                     Vd_vu[vdElemIdx] = Mem_vc.as<vu>()[0];
@@ -795,12 +841,58 @@ decode QUADRANT default Unknown::unknown() {
                             }}, inst_flags=SimdWholeRegisterLoadOp);
                         }
                     }
-                    0x10: VleOp::vle16ff_v({{
-                        if ((machInst.vm || elem_mask(v0, ei)) &&
-                            i < this->microVl && i < this->faultIdx) {
-                            Vd_uh[i] = Mem_vc.as<uint16_t>()[i];
+                    0x10: decode NF {
+                        0x00: VleOp::vle16ff_v({{
+                            if ((machInst.vm || elem_mask(v0, ei)) &&
+                                i < this->microVl && i < this->faultIdx) {
+                                Vd_uh[i] = Mem_vc.as<uint16_t>()[i];
+                            }
+                        }}, inst_flags=SimdUnitStrideFaultOnlyFirstLoadOp);
+                        format VlSegOp {
+                            0x01: vlseg2e16ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 2)) &&
+                                    i < this->microVl) {
+                                    Vd_uh[i] = Mem_vc.as<uint16_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x02: vlseg3e16ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 3)) &&
+                                    i < this->microVl) {
+                                    Vd_uh[i] = Mem_vc.as<uint16_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x03: vlseg4e16ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 4)) &&
+                                    i < this->microVl) {
+                                    Vd_uh[i] = Mem_vc.as<uint16_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x04: vlseg5e16ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 5)) &&
+                                    i < this->microVl) {
+                                    Vd_uh[i] = Mem_vc.as<uint16_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x05: vlseg6e16ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 6)) &&
+                                    i < this->microVl) {
+                                    Vd_uh[i] = Mem_vc.as<uint16_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x06: vlseg7e16ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 7)) &&
+                                    i < this->microVl) {
+                                    Vd_uh[i] = Mem_vc.as<uint16_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x07: vlseg8e16ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 8)) &&
+                                    i < this->microVl) {
+                                    Vd_uh[i] = Mem_vc.as<uint16_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
                         }
-                    }}, inst_flags=SimdUnitStrideFaultOnlyFirstLoadOp);
+                    }
                 }
                 0x1: VlIndexOp::vluxei16_v({{
                     Vd_vu[vdElemIdx] = Mem_vc.as<vu>()[0];
@@ -886,12 +978,58 @@ decode QUADRANT default Unknown::unknown() {
                             }}, inst_flags=SimdWholeRegisterLoadOp);
                         }
                     }
-                    0x10: VleOp::vle32ff_v({{
-                        if ((machInst.vm || elem_mask(v0, ei)) &&
-                            i < this->microVl && i < this->faultIdx) {
-                            Vd_uw[i] = Mem_vc.as<uint32_t>()[i];
+                    0x10: decode NF {
+                        0x00: VleOp::vle32ff_v({{
+                            if ((machInst.vm || elem_mask(v0, ei)) &&
+                                i < this->microVl && i < this->faultIdx) {
+                                Vd_uw[i] = Mem_vc.as<uint32_t>()[i];
+                            }
+                        }}, inst_flags=SimdUnitStrideFaultOnlyFirstLoadOp);
+                        format VlSegOp {
+                            0x01: vlseg2e32ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 2)) &&
+                                    i < this->microVl) {
+                                    Vd_uw[i] = Mem_vc.as<uint32_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x02: vlseg3e32ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 3)) &&
+                                    i < this->microVl) {
+                                    Vd_uw[i] = Mem_vc.as<uint32_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x03: vlseg4e32ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 4)) &&
+                                    i < this->microVl) {
+                                    Vd_uw[i] = Mem_vc.as<uint32_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x04: vlseg5e32ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 5)) &&
+                                    i < this->microVl) {
+                                    Vd_uw[i] = Mem_vc.as<uint32_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x05: vlseg6e32ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 6)) &&
+                                    i < this->microVl) {
+                                    Vd_uw[i] = Mem_vc.as<uint32_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x06: vlseg7e32ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 7)) &&
+                                    i < this->microVl) {
+                                    Vd_uw[i] = Mem_vc.as<uint32_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x07: vlseg8e32ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 8)) &&
+                                    i < this->microVl) {
+                                    Vd_uw[i] = Mem_vc.as<uint32_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
                         }
-                    }}, inst_flags=SimdUnitStrideFaultOnlyFirstLoadOp);
+                    }
                 }
                 0x1: VlIndexOp::vluxei32_v({{
                     Vd_vu[vdElemIdx] = Mem_vc.as<vu>()[0];
@@ -977,12 +1115,58 @@ decode QUADRANT default Unknown::unknown() {
                             }}, inst_flags=SimdWholeRegisterLoadOp);
                         }
                     }
-                    0x10: VleOp::vle64ff_v({{
-                        if ((machInst.vm || elem_mask(v0, ei)) &&
-                            i < this->microVl && i < this->faultIdx) {
-                            Vd_ud[i] = Mem_vc.as<uint64_t>()[i];
+                    0x10: decode NF {
+                        0x00: VleOp::vle64ff_v({{
+                            if ((machInst.vm || elem_mask(v0, ei)) &&
+                                i < this->microVl && i < this->faultIdx) {
+                                Vd_ud[i] = Mem_vc.as<uint64_t>()[i];
+                            }
+                        }}, inst_flags=SimdUnitStrideFaultOnlyFirstLoadOp);
+                        format VlSegOp {
+                            0x01: vlseg2e64ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 2)) &&
+                                    i < this->microVl) {
+                                    Vd_ud[i] = Mem_vc.as<uint64_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x02: vlseg3e64ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 3)) &&
+                                    i < this->microVl) {
+                                    Vd_ud[i] = Mem_vc.as<uint64_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x03: vlseg4e64ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 4)) &&
+                                    i < this->microVl) {
+                                    Vd_ud[i] = Mem_vc.as<uint64_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x04: vlseg5e64ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 5)) &&
+                                    i < this->microVl) {
+                                    Vd_ud[i] = Mem_vc.as<uint64_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x05: vlseg6e64ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 6)) &&
+                                    i < this->microVl) {
+                                    Vd_ud[i] = Mem_vc.as<uint64_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x06: vlseg7e64ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 7)) &&
+                                    i < this->microVl) {
+                                    Vd_ud[i] = Mem_vc.as<uint64_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
+                            0x07: vlseg8e64ff_v({{
+                                if ((machInst.vm || elem_mask_vseg(v0, ei + (field * micro_elems), 8)) &&
+                                    i < this->microVl) {
+                                    Vd_ud[i] = Mem_vc.as<uint64_t>()[i];
+                                }
+                            }}, inst_flags=SimdUnitStrideSegmentedFaultOnlyFirstLoadOp);
                         }
-                    }}, inst_flags=SimdUnitStrideFaultOnlyFirstLoadOp);
+                    }
                 }
                 0x1: VlIndexOp::vluxei64_v({{
                     Vd_vu[vdElemIdx] = Mem_vc.as<vu>()[0];

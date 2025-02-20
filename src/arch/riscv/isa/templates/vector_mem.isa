@@ -1702,6 +1702,12 @@ def template VlSegConstructor {{
                 micro_vl = std::min(remaining_vl -= micro_vlmax, micro_vlmax);
             }
         }
+
+        if (microop->opClass() == SimdUnitStrideSegmentedFaultOnlyFirstLoadOp) {
+            microop = new VlFFTrimVlMicroOp(_machInst, this->vl, num_microops,
+                                            elen, vlen, microops);
+            this->microops.push_back(microop);
+        }
     }
 
     this->microops.front()->setFlag(IsFirstMicroop);
