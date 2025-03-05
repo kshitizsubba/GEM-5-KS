@@ -36,7 +36,7 @@ namespace gem5
 {
 
 SEWorkload::SEWorkload(const Params &p, Addr page_shift) :
-    Workload(p), memPools(page_shift)
+    Workload(p), memPools(this, page_shift)
 {}
 
 void
@@ -75,6 +75,12 @@ Addr
 SEWorkload::allocPhysPages(int npages, int pool_id)
 {
     return memPools.allocPhysPages(npages, pool_id);
+}
+
+void
+SEWorkload::deallocPhysPage(Addr paddr, int pool_id)
+{
+    memPools.deallocPhysPages(paddr, 1, pool_id);
 }
 
 Addr
