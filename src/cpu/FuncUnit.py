@@ -113,6 +113,8 @@ class OpClass(Enum):
         "SimdUnitStrideFaultOnlyFirstLoad",
         "SimdUnitStrideSegmentedLoad",
         "SimdUnitStrideSegmentedStore",
+        "SimdStrideSegmentedLoad",
+        "SimdStrideSegmentedStore",
         "SimdExt",
         "SimdFloatExt",
         "SimdConfig",
